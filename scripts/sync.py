@@ -409,7 +409,8 @@ def normalize(raw: list[dict]) -> list[dict]:
         zones = [round((a.get(f"hrTimeInZone_{z}") or 0) / 60, 1) for z in range(1, 6)]
         out.append({
             "id": a.get("activityId"),
-            "name": a.get("activityName") or label,
+            # Solo el tipo de actividad: el nombre de Garmin incluye la ciudad
+            "name": label,
             "date": start.date().isoformat(),
             "time": start.strftime("%H:%M"),
             "type": key,
